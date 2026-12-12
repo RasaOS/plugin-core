@@ -1,0 +1,33 @@
+{
+  "plugin": 1,
+  "name": "rasa.plugin.core",
+  "title": "Plugin template",
+  "summary": "Replace with what the plugin does for the kernel and the brains, in one sentence.",
+  "mode": 0,
+  "mode_note": "Mode 0: a sidecar container the operator starts; the kernel image carries none of this code and gets no docker socket.",
+  "sidecar": {
+    "compose": "deploy/compose.yaml",
+    "service": "core-plugin",
+    "build": "Dockerfile"
+  },
+  "kernel_access": {
+    "service_token": {
+      "name": "core-plugin",
+      "scopes": [],
+      "note": "Ask for the fewest scopes that work. Minted by an owner: POST /v1/auth/service-tokens."
+    }
+  },
+  "environment": [
+    {
+      "name": "KERNEL_URL",
+      "required": true,
+      "description": "Gateway base URL as the sidecar sees it."
+    },
+    {
+      "name": "KERNEL_TOKEN_FILE",
+      "required": true,
+      "secret": true,
+      "description": "File holding the service token (a compose secret)."
+    }
+  ]
+}

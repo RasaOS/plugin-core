@@ -1,0 +1,48 @@
+{
+  "$schema": "https://rasa-os.github.io/schema/rasa.schema.v1.json",
+  "contract_version": "1.4.0",
+  "name": "rasa.plugin.core",
+  "version": "0.1.0",
+  "kind": "plugin",
+  "nature": "code",
+  "aliases": [
+    "plugin-core"
+  ],
+  "description": "RasaOS · Plugin · Core. The canonical template every plugin forks from (canon SA-038): software that runs outside the model — a bridge, an MCP server, a service. content/plugin.json is the kernel-side plugin manifest (mode, sidecar, kernel_access, environment); content/skills/ carries the skill telling brains how to call it. The runtime itself (src/, Dockerfile, deploy/, test/) is the fork's.",
+  "source": {
+    "repo": "https://github.com/RasaOS/plugin-core",
+    "branch": "main"
+  },
+  "tier": "Pro",
+  "capabilities": [
+    "plugin.core"
+  ],
+  "permissions": [],
+  "rasa": {
+    "shape_pattern": "plugin",
+    "template": true,
+    "note": "Fork: rename core → <name> in rasa.json (rasa.plugin.<name>, aliases, source, capabilities), content/plugin.json name, and the skill folder <name>-plugin. Add the runtime. Secrets are named in plugin.json environment[] (secret: true), never committed."
+  },
+  "element": {
+    "files": [
+      {
+        "from": "content/skills/core-plugin/",
+        "to": ".claude/skills/core-plugin/",
+        "policy": "directory-mirror",
+        "note": "How a brain calls this plugin. bin/init mirrors it to .agents/skills/ too."
+      },
+      {
+        "from": "content/plugin.json",
+        "to": ".rasa/plugins/core/plugin.json",
+        "policy": "opt-in",
+        "note": "Read by the kernel from the Element itself (content/plugin.json); not installed into projects."
+      }
+    ]
+  },
+  "seed": {
+    "files": []
+  },
+  "scaffold": {
+    "directories": []
+  }
+}
